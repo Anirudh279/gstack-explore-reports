@@ -240,7 +240,7 @@
       "case_id": "resumed-explicit",
       "host_id": "claude-desktop",
       "status": "inconclusive",
-      "finding": "The worker did not verify a completed conversation.",
+      "finding": "The warm-up completed, but the resumed thread had no recorded turn containing the requested key.",
       "video": "media/claude-desktop-resumed-explicit.mp4",
       "seconds": 143.4,
       "logger": "Unverified",
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "title": "The worker did not verify a completed conversation.",
+      "title": "The warm-up completed, but the resumed thread had no recorded turn containing the requested key.",
       "detail": "1 of 12 planned host conversations.",
       "attempt_ids": [
         "claude-desktop-resumed-explicit"
@@ -299,7 +299,7 @@
     "pr_number": 28,
     "review": {
       "decision": "propose",
-      "rationale": "The registration smoke test checks exactly one persisted record per runtime with a fresh store, and the append test counts two rows for one key with different text. The recordings used separate stores for the same calc.py pitfall under different keys, motivating a shared-store test that checks both logger processes preserve the original records in write order.",
+      "rationale": "The registration smoke test checks exactly one persisted record per runtime with a fresh store, and the append test counts two rows for one key with different text. The recordings measure the requested key after each conversation. The new test also checks that the earlier row survives after a second logger process saves the same insight under a different key.",
       "reviewer": "codex-cli 0.174.0 · gpt-6.2-sol",
       "existing_test": "test/learnings.test.ts",
       "case_ids": [

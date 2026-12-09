@@ -225,12 +225,14 @@
       svg("text", { x: cx, y: cy + 16, "text-anchor": "middle", class: "core-sub" }, "PLUGIN"),
     );
     $("map").replaceChildren(box);
-    for (const [key, s] of Object.entries(state))
-      if (report.attempts.some((a) => status(a.status) === key)) {
+    for (const [key, s] of Object.entries(state)) {
+      const total = report.attempts.filter((a) => status(a.status) === key).length;
+      if (total) {
         const dot = el("i", "legend-dot");
         dot.style.background = s.color;
-        add($("legend"), add(el("span", "legend-item"), dot, s.name));
+        add($("legend"), add(el("span", "legend-item"), dot, total + " " + s.name.toLowerCase()));
       }
+    }
   }
   function renderPlayer() {
     const container = $("recording");
@@ -261,6 +263,7 @@
       el("p", "host-line", [hostName(h), h.build, a.model].filter(Boolean).join(" · ")),
     );
     container.append(heading);
+    if (a.finding) container.append(el("p", "player-finding", a.finding));
     const media = el("div", "media");
     const videoPath = mediaPath(a.video);
     if (videoPath) {
@@ -295,7 +298,6 @@
         ),
       );
     container.append(media);
-    if (a.finding) container.append(el("p", "player-finding", a.finding));
     const results = el("dl", "outcomes");
     for (const [k, v] of [
       ["Installed command", a.logger],
@@ -413,8 +415,12 @@
     if (dl.children.length) box.append(dl);
     if (cov.review?.rationale) {
       const details = el("details");
-      add(details, el("summary", "", "Why the reviewer proposed this test"),
-        el("p", "", cov.review.rationale), el("p", "subtle", cov.review.reviewer));
+      add(
+        details,
+        el("summary", "", "Why the reviewer proposed this test"),
+        el("p", "", cov.review.rationale),
+        el("p", "subtle", cov.review.reviewer),
+      );
       box.append(details);
     }
     const tests = list(cov.checks).filter((x) => typeof x === "string" && x.length);
