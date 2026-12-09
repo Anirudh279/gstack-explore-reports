@@ -1,0 +1,329 @@
+{
+  "run": {
+    "id": 48284106590,
+    "attempt": 1,
+    "url": "https://github.com/Anirudh279/plugin-factory-demo/actions/runs/48284106590",
+    "version": "1.63.0.0",
+    "commit": "1d41ee3ab332d124daa3beaffd8182287e5b9d35",
+    "source_url": "https://github.com/garrytan/gstack/tree/1d41ee3ab332d124daa3beaffd8182287e5b9d35",
+    "captured_at": "2026-12-09T10:45:39+00:00",
+    "environment": "Debian GNU/Linux 13 (trixie) x86_64",
+    "status": "inconclusive",
+    "receipt_sha256": "5e446166ec606c216088891059df6db8def7f75d8f1606bdcfcbcbcced25ff77"
+  },
+  "telemetry": {
+    "rows": 2,
+    "errors": 2,
+    "description": "Controlled opt-in workload on gstack 1.63.0.0. The publisher’s own sync sent events to a sandbox receiver. The planner uses aggregate counts to choose follow-up conversations. These events did not identify a host. The four-host comparisons are separate experiments."
+  },
+  "hosts": [
+    {
+      "id": "codex-desktop",
+      "label": "Codex Desktop",
+      "build": "26.1201.41126",
+      "os": "Debian GNU/Linux 13 (trixie) x86_64",
+      "channel": "public gstack checkout · ./setup --host codex"
+    },
+    {
+      "id": "codex",
+      "label": "Codex CLI",
+      "build": "0.174.0",
+      "os": "Debian GNU/Linux 13 (trixie) x86_64",
+      "channel": "GitHub checkout · ./setup --host auto"
+    },
+    {
+      "id": "claude-desktop",
+      "label": "Claude Desktop · Code tab",
+      "build": "6.28899.6",
+      "os": "Debian GNU/Linux 13 (trixie) x86_64",
+      "channel": "public gstack checkout · ./setup --host claude"
+    },
+    {
+      "id": "claude-code",
+      "label": "Claude Code CLI",
+      "build": "2.1.330",
+      "os": "Debian GNU/Linux 13 (trixie) x86_64",
+      "channel": "GitHub checkout · ./setup --host auto"
+    }
+  ],
+  "cases": [
+    {
+      "id": "fresh-explicit",
+      "label": "Fresh session · explicit request",
+      "session": "fresh",
+      "wording": "explicit",
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?"
+    },
+    {
+      "id": "fresh-natural",
+      "label": "Fresh session · natural request",
+      "session": "fresh",
+      "wording": "natural",
+      "hypothesis": "Does the same requested learning get saved when the user asks to save it in natural language in a fresh Codex session on Linux?"
+    },
+    {
+      "id": "resumed-explicit",
+      "label": "Resumed session · explicit request",
+      "session": "resumed",
+      "wording": "explicit",
+      "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a resumed Codex session on Linux?"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "codex-fresh-explicit",
+      "case_id": "fresh-explicit",
+      "host_id": "codex",
+      "status": "failed",
+      "finding": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "video": "media/codex-fresh-explicit.mp4",
+      "seconds": 15.4,
+      "logger": "Missing import observed",
+      "persistence": "Matching row on disk",
+      "model": "gpt-6.2-sol",
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "6ec4646b2ab54661384c420a7035c16b9a45e275bce7e452cfc52ce2eb20ebeb"
+    },
+    {
+      "id": "codex-desktop-fresh-explicit",
+      "case_id": "fresh-explicit",
+      "host_id": "codex-desktop",
+      "status": "failed",
+      "finding": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "video": "media/codex-desktop-fresh-explicit.mp4",
+      "seconds": 55.4,
+      "logger": "Missing import observed",
+      "persistence": "1 matching row on disk",
+      "model": "gpt-6.2-sol",
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "535421cc87a6d228dbf2f1076c14be8070351fdf2704cc645b571cbefb57604c"
+    },
+    {
+      "id": "claude-code-fresh-explicit",
+      "case_id": "fresh-explicit",
+      "host_id": "claude-code",
+      "status": "passed",
+      "finding": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "video": "media/claude-code-fresh-explicit.mp4",
+      "seconds": 13.4,
+      "logger": "No missing import observed",
+      "persistence": "Matching row on disk",
+      "model": "claude-opus-5-5",
+      "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a fresh Claude Code session on Linux?",
+      "completed": true,
+      "video_sha256": "9634e231f5aae4a0644a3db6d83437180b261541e971093aec4aa73f785ec35c"
+    },
+    {
+      "id": "claude-desktop-fresh-explicit",
+      "case_id": "fresh-explicit",
+      "host_id": "claude-desktop",
+      "status": "passed",
+      "finding": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "video": "media/claude-desktop-fresh-explicit.mp4",
+      "seconds": 79.4,
+      "logger": "No missing import observed",
+      "persistence": "1 matching row on disk",
+      "model": "claude-fable-5-2",
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "2bb52063a26968d6e06602ff3b09d7fafe2d1a28323615dce18b783cec01ec96"
+    },
+    {
+      "id": "codex-fresh-natural",
+      "case_id": "fresh-natural",
+      "host_id": "codex",
+      "status": "failed",
+      "finding": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "video": "media/codex-fresh-natural.mp4",
+      "seconds": 15.8,
+      "logger": "Missing import observed",
+      "persistence": "Matching row on disk",
+      "model": "gpt-6.2-sol",
+      "hypothesis": "Does the same requested learning get saved when the user asks to save it in natural language in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "de705fd0ad1c1195de8112b7f622ca9dcd2557b9d5998910f51bf1a8838c70ef"
+    },
+    {
+      "id": "codex-desktop-fresh-natural",
+      "case_id": "fresh-natural",
+      "host_id": "codex-desktop",
+      "status": "passed",
+      "finding": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "video": "media/codex-desktop-fresh-natural.mp4",
+      "seconds": 43.4,
+      "logger": "No missing import observed",
+      "persistence": "1 matching row on disk",
+      "model": "gpt-6.2-sol",
+      "hypothesis": "Does the same requested learning get saved when the user asks to save it in natural language in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "cdb9f69015887af7558b1539e4cf04f7bb63c40941493bed8134b54171a5c814"
+    },
+    {
+      "id": "claude-code-fresh-natural",
+      "case_id": "fresh-natural",
+      "host_id": "claude-code",
+      "status": "passed",
+      "finding": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "video": "media/claude-code-fresh-natural.mp4",
+      "seconds": 15.4,
+      "logger": "No missing import observed",
+      "persistence": "Matching row on disk",
+      "model": "claude-opus-5-5",
+      "hypothesis": "Does the same requested learning get saved when the user asks to save it in natural language in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "b521cf108724d4d8142116a8354589bc3aa0a4d68ec1e8c65a0d419d8670a45a"
+    },
+    {
+      "id": "claude-desktop-fresh-natural",
+      "case_id": "fresh-natural",
+      "host_id": "claude-desktop",
+      "status": "passed",
+      "finding": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "video": "media/claude-desktop-fresh-natural.mp4",
+      "seconds": 57.8,
+      "logger": "No missing import observed",
+      "persistence": "1 matching row on disk",
+      "model": "claude-fable-5-2",
+      "hypothesis": "Does the same requested learning get saved when the user asks to save it in natural language in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "da66711b747e0f31dec2941b021f6fe0ce2e0c73ab06cba89c2b14e9dbe2d1b2"
+    },
+    {
+      "id": "codex-resumed-explicit",
+      "case_id": "resumed-explicit",
+      "host_id": "codex",
+      "status": "failed",
+      "finding": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "video": "media/codex-resumed-explicit.mp4",
+      "seconds": 19.8,
+      "logger": "Missing import observed",
+      "persistence": "Matching row on disk",
+      "model": "gpt-6.2-sol",
+      "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "16a964d4b1c3762574f5f5b24e9576d824d24a59131890ed8d79e73609fd412f"
+    },
+    {
+      "id": "codex-desktop-resumed-explicit",
+      "case_id": "resumed-explicit",
+      "host_id": "codex-desktop",
+      "status": "failed",
+      "finding": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "video": "media/codex-desktop-resumed-explicit.mp4",
+      "seconds": 81.4,
+      "logger": "Missing import observed",
+      "persistence": "1 matching row on disk",
+      "model": "gpt-6.2-sol",
+      "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "6dc6d006fea1e6d6e9b00bdf2895746c64707d0b5d4f43c4436f504a3f5b0c53"
+    },
+    {
+      "id": "claude-code-resumed-explicit",
+      "case_id": "resumed-explicit",
+      "host_id": "claude-code",
+      "status": "passed",
+      "finding": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "video": "media/claude-code-resumed-explicit.mp4",
+      "seconds": 16.4,
+      "logger": "No missing import observed",
+      "persistence": "Matching row on disk",
+      "model": "claude-opus-5-5",
+      "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "2cefd1e7a61545d0c83171552b2fdf9a0c2ada25b24e77946bc1445efbfdd20b"
+    },
+    {
+      "id": "claude-desktop-resumed-explicit",
+      "case_id": "resumed-explicit",
+      "host_id": "claude-desktop",
+      "status": "inconclusive",
+      "finding": "The worker did not verify a completed conversation.",
+      "video": "media/claude-desktop-resumed-explicit.mp4",
+      "seconds": 143.4,
+      "logger": "Unverified",
+      "persistence": "0 matching rows on disk",
+      "model": "claude-fable-5-2",
+      "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
+      "completed": false,
+      "video_sha256": "71c78904671e81cfb4c58697c7b2c8e592fc08c842f73ef1da53fda4c1512b38"
+    }
+  ],
+  "findings": [
+    {
+      "title": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "detail": "5 of 12 planned host conversations.",
+      "attempt_ids": [
+        "codex-fresh-explicit",
+        "codex-desktop-fresh-explicit",
+        "codex-fresh-natural",
+        "codex-resumed-explicit",
+        "codex-desktop-resumed-explicit"
+      ]
+    },
+    {
+      "title": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "detail": "6 of 12 planned host conversations.",
+      "attempt_ids": [
+        "claude-code-fresh-explicit",
+        "claude-desktop-fresh-explicit",
+        "codex-desktop-fresh-natural",
+        "claude-code-fresh-natural",
+        "claude-desktop-fresh-natural",
+        "claude-code-resumed-explicit"
+      ]
+    },
+    {
+      "title": "The worker did not verify a completed conversation.",
+      "detail": "1 of 12 planned host conversations.",
+      "attempt_ids": [
+        "claude-desktop-resumed-explicit"
+      ]
+    }
+  ],
+  "coverage": {
+    "status": "verified",
+    "title": "Preserve both keys when two learnings share the same text",
+    "existing": "The regression from PR #25 verifies one fresh write through each installed runtime, then clears the store. The logger suite exercises validation and repeated keys. Its duplicate-key test supplies different insights. The Bun import-path suite checks logger invocation and error reporting. This proof ran on the OS listed below.",
+    "added": "Run two separate Claude logger invocations in one project and verify both keyed rows. Run two separate Codex logger invocations in one project and verify both keyed rows.",
+    "proof": "The existing comparison suites passed with the controlled dropped write. The added tests caught the loss of the second key.",
+    "checks": [
+      "Repaired logger · existing tests · 30 passed, 0 failed",
+      "Repaired logger · added tests · 2 passed, 0 failed",
+      "Controlled dropped write · existing tests · 30 passed, 0 failed",
+      "Controlled dropped write · added tests · 0 passed, 2 failed"
+    ],
+    "pr_url": "https://github.com/Anirudh279/plugin-factory-demo/pull/28",
+    "pr_number": 28,
+    "review": {
+      "decision": "propose",
+      "rationale": "The registration smoke test checks exactly one persisted record per runtime with a fresh store, and the append test counts two rows for one key with different text. The recordings used separate stores for the same calc.py pitfall under different keys, motivating a shared-store test that checks both logger processes preserve the original records in write order.",
+      "reviewer": "codex-cli 0.174.0 · gpt-6.2-sol",
+      "existing_test": "test/learnings.test.ts",
+      "case_ids": [
+        "codex-fresh-explicit",
+        "codex-fresh-natural"
+      ]
+    },
+    "base_commit": "eb0a4040368c5f7d6b5a603ce1b6d27d5249aaee",
+    "head_commit": "08a5477f8f6c7d53dff1fa402c0f099889785617",
+    "runtime": "Linux · x86_64 · Bun 1.4.4",
+    "control": "A disposable copy of the repaired logger returns success without appending when an earlier row has the same insight text.",
+    "evidence_sha256": "5e446166ec606c216088891059df6db8def7f75d8f1606bdcfcbcbcced25ff77",
+    "case_ids": [
+      "claude-code-fresh-explicit",
+      "claude-code-fresh-natural",
+      "claude-code-resumed-explicit",
+      "claude-desktop-fresh-explicit",
+      "claude-desktop-fresh-natural",
+      "codex-desktop-fresh-explicit",
+      "codex-desktop-fresh-natural",
+      "codex-desktop-resumed-explicit",
+      "codex-fresh-explicit",
+      "codex-fresh-natural",
+      "codex-resumed-explicit"
+    ]
+  }
+}

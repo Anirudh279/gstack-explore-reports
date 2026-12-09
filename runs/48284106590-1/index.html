@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>gstack exploration · Plugin Factory</title>
+    <link rel="stylesheet" href="./explorer.css" />
+    <script defer src="./explorer.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to report</a>
+    <header class="mast">
+      <div class="frame mast-inner">
+        <span class="brand"
+          ><svg aria-hidden="true" viewBox="0 0 32 32">
+            <rect x="1" y="1" width="30" height="30" rx="8" fill="#20493e" />
+            <g fill="none" stroke="#e8f3da" stroke-width="1.6">
+              <ellipse cx="16" cy="16" rx="11" ry="4.5" transform="rotate(-36 16 16)" />
+              <ellipse cx="16" cy="16" rx="11" ry="4.5" transform="rotate(36 16 16)" />
+            </g>
+            <circle cx="16" cy="16" r="2.2" fill="#e8f3da" /></svg
+          >Plugin Factory</span
+        >
+        <span class="mast-divider" aria-hidden="true">/</span
+        ><span class="mast-label">Exploration report</span>
+        <nav aria-label="Report sections">
+          <a href="#experiments">Experiments</a><a href="#findings">Findings</a
+          ><a href="#coverage">Coverage</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="frame">
+      <p id="loading" role="status">Loading the exploration report…</p>
+      <div id="report" hidden>
+        <section class="hero" aria-labelledby="title">
+          <div>
+            <div id="source-line" class="source-line"></div>
+            <h1 id="title">gstack exploration</h1>
+            <p id="intro"></p>
+          </div>
+          <div id="run-links" class="run-links"></div>
+        </section>
+        <section aria-label="Explore this run" id="workbench" class="workbench">
+          <div class="map-card">
+            <div class="map-head">
+              <div>
+                <h2>Exploration map</h2>
+                <p>Choose a numbered case on any host.</p>
+              </div>
+              <span class="map-code" id="map-count"></span>
+            </div>
+            <div id="map"></div>
+            <div id="legend" class="map-legend" aria-label="Result legend"></div>
+          </div>
+          <section
+            class="player-card"
+            id="recording"
+            aria-labelledby="player-heading"
+            tabindex="-1"
+          ></section>
+        </section>
+        <section id="experiments" class="section" aria-labelledby="experiments-title">
+          <div class="section-head">
+            <h2 id="experiments-title">All experiments</h2>
+            <span id="experiment-count" class="subtle"></span>
+          </div>
+          <div id="matrix"></div>
+        </section>
+        <div class="lower">
+          <section id="findings" class="section" aria-labelledby="findings-title">
+            <h2 id="findings-title">What the run found</h2>
+            <div id="findings-list"></div>
+          </section>
+          <section id="coverage" class="section" aria-labelledby="coverage-title">
+            <h2 id="coverage-title">Changes to test coverage</h2>
+            <div id="coverage-detail"></div>
+          </section>
+        </div>
+        <footer id="provenance"></footer>
+      </div>
+    </main>
+  </body>
+</html>
