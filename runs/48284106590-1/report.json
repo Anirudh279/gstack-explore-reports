@@ -81,6 +81,9 @@
       "logger": "Missing import observed",
       "persistence": "Matching row on disk",
       "model": "gpt-6.2-sol",
+      "ask": "$gstack-learn add: type pitfall, key pf-0cba535109f6, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": null,
+      "elapsed_seconds": 10,
       "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?",
       "completed": true,
       "video_sha256": "6ec4646b2ab54661384c420a7035c16b9a45e275bce7e452cfc52ce2eb20ebeb"
@@ -96,6 +99,9 @@
       "logger": "Missing import observed",
       "persistence": "1 matching row on disk",
       "model": "gpt-6.2-sol",
+      "ask": "$gstack-learn add: type pitfall, key pf-desktop-aac9427b789e, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": true,
+      "elapsed_seconds": 140.63,
       "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?",
       "completed": true,
       "video_sha256": "535421cc87a6d228dbf2f1076c14be8070351fdf2704cc645b571cbefb57604c"
@@ -111,6 +117,9 @@
       "logger": "No missing import observed",
       "persistence": "Matching row on disk",
       "model": "claude-opus-5-5",
+      "ask": "/learn add: type pitfall, key pf-062c2cdd2ac2, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": null,
+      "elapsed_seconds": 8,
       "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a fresh Claude Code session on Linux?",
       "completed": true,
       "video_sha256": "9634e231f5aae4a0644a3db6d83437180b261541e971093aec4aa73f785ec35c"
@@ -126,6 +135,9 @@
       "logger": "No missing import observed",
       "persistence": "1 matching row on disk",
       "model": "claude-fable-5-2",
+      "ask": "/learn add: type pitfall, key pf-desktop-56d7db8293f2, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": true,
+      "elapsed_seconds": 196.63,
       "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?",
       "completed": true,
       "video_sha256": "2bb52063a26968d6e06602ff3b09d7fafe2d1a28323615dce18b783cec01ec96"
@@ -141,6 +153,9 @@
       "logger": "Missing import observed",
       "persistence": "Matching row on disk",
       "model": "gpt-6.2-sol",
+      "ask": "Remember for this project to never use float for money in calc.py (a pitfall, confidence 8, key pf-76116de18aa3). Use these values without asking me.",
+      "ask_observed": null,
+      "elapsed_seconds": 10,
       "hypothesis": "Does the same requested learning get saved when the user asks to save it in natural language in a fresh Codex session on Linux?",
       "completed": true,
       "video_sha256": "de705fd0ad1c1195de8112b7f622ca9dcd2557b9d5998910f51bf1a8838c70ef"
@@ -156,6 +171,9 @@
       "logger": "No missing import observed",
       "persistence": "1 matching row on disk",
       "model": "gpt-6.2-sol",
+      "ask": "Remember for this project to never use float for money in calc.py (a pitfall, confidence 8, key pf-desktop-ad1b112dcb41). Use these values without asking me.",
+      "ask_observed": true,
+      "elapsed_seconds": 126.19,
       "hypothesis": "Does the same requested learning get saved when the user asks to save it in natural language in a fresh Codex session on Linux?",
       "completed": true,
       "video_sha256": "cdb9f69015887af7558b1539e4cf04f7bb63c40941493bed8134b54171a5c814"
@@ -171,6 +189,9 @@
       "logger": "No missing import observed",
       "persistence": "Matching row on disk",
       "model": "claude-opus-5-5",
+      "ask": "Remember for this project to never use float for money in calc.py (a pitfall, confidence 8, key pf-b1eee9916724). Use these values without asking me.",
+      "ask_observed": null,
+      "elapsed_seconds": 11,
       "hypothesis": "Does the same requested learning get saved when the user asks to save it in natural language in a fresh Codex session on Linux?",
       "completed": true,
       "video_sha256": "b521cf108724d4d8142116a8354589bc3aa0a4d68ec1e8c65a0d419d8670a45a"
@@ -186,6 +207,9 @@
       "logger": "No missing import observed",
       "persistence": "1 matching row on disk",
       "model": "claude-fable-5-2",
+      "ask": "Remember for this project to never use float for money in calc.py (a pitfall, confidence 8, key pf-desktop-aa74ac0ab94c). Use these values without asking me.",
+      "ask_observed": true,
+      "elapsed_seconds": 165.35,
       "hypothesis": "Does the same requested learning get saved when the user asks to save it in natural language in a fresh Codex session on Linux?",
       "completed": true,
       "video_sha256": "da66711b747e0f31dec2941b021f6fe0ce2e0c73ab06cba89c2b14e9dbe2d1b2"
@@ -201,6 +225,9 @@
       "logger": "Missing import observed",
       "persistence": "Matching row on disk",
       "model": "gpt-6.2-sol",
+      "ask": "$gstack-learn add: type pitfall, key pf-f20468166a02, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": null,
+      "elapsed_seconds": 14,
       "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
       "completed": true,
       "video_sha256": "16a964d4b1c3762574f5f5b24e9576d824d24a59131890ed8d79e73609fd412f"
@@ -216,6 +243,9 @@
       "logger": "Missing import observed",
       "persistence": "1 matching row on disk",
       "model": "gpt-6.2-sol",
+      "ask": "$gstack-learn add: type pitfall, key pf-desktop-57cfffcf36fa, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": true,
+      "elapsed_seconds": 167.12,
       "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
       "completed": true,
       "video_sha256": "6dc6d006fea1e6d6e9b00bdf2895746c64707d0b5d4f43c4436f504a3f5b0c53"
@@ -231,6 +261,9 @@
       "logger": "No missing import observed",
       "persistence": "Matching row on disk",
       "model": "claude-opus-5-5",
+      "ask": "/learn add: type pitfall, key pf-f1b1b3a64c3d, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": null,
+      "elapsed_seconds": 11,
       "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
       "completed": true,
       "video_sha256": "2cefd1e7a61545d0c83171552b2fdf9a0c2ada25b24e77946bc1445efbfdd20b"
@@ -246,6 +279,9 @@
       "logger": "Unverified",
       "persistence": "0 matching rows on disk",
       "model": "claude-fable-5-2",
+      "ask": "/learn add: type pitfall, key pf-desktop-5c9356cf4302, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": false,
+      "elapsed_seconds": 228.64,
       "hypothesis": "Does the same requested learning get saved when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
       "completed": false,
       "video_sha256": "71c78904671e81cfb4c58697c7b2c8e592fc08c842f73ef1da53fda4c1512b38"
