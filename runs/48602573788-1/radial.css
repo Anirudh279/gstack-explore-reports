@@ -1,0 +1,139 @@
+.radial {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink, #111);
+}
+.radial text {
+  text-anchor: middle;
+  pointer-events: none;
+}
+.radial .rim, .radial .guide, .radial .tick, .radial .route {
+  fill: none;
+  stroke-width: 1;
+}
+.radial .rim { stroke: #bcbcbc; }
+.radial .guide { stroke: #cecece; stroke-dasharray: 2 5; }
+.radial .tick { stroke: #adadad; }
+.radial .route { stroke: #b8b8b8; }
+.radial .route.selected { stroke: #4b4b4b; stroke-width: 1.35; }
+.radial .surface-label, .radial .core-sub {
+  font-family: var(--mono, ui-monospace, monospace);
+  fill: #626262;
+}
+.radial .surface-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+.radial .host-shape { fill: currentColor; stroke: #fff; stroke-width: 1.5; }
+.radial .host-label, .radial .core-label {
+  font-family: inherit;
+  fill: currentColor;
+}
+.radial .host-label {
+  font-size: 12px;
+  font-weight: 640;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.radial .core { fill: #fff; stroke: currentColor; stroke-width: 1.6; }
+.radial .core-label { font-size: 17px; font-weight: 720; letter-spacing: -.6px; }
+.radial .core-sub { font-size: 8px; }
+.radial .node {
+  color: #696969;
+  cursor: pointer;
+  outline: none;
+}
+.radial .node .halo {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1.6;
+}
+.radial .node:is(:hover, :focus-visible, .chosen) .halo {
+  stroke: #151515;
+}
+.radial .node:focus-visible .halo { stroke-width: 2.6; stroke-dasharray: 3 2; }
+.radial .case-mark {
+  fill: #fff;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-dasharray: 2.5 1.7;
+}
+.radial .case-number {
+  fill: currentColor;
+  font: 650 10.5px var(--mono, ui-monospace, monospace);
+  dominant-baseline: middle;
+}
+.radial .passed { color: var(--green, #00883d); }
+.radial .failed { color: var(--red, #df302b); }
+.radial .node:is(.passed, .failed) .case-mark {
+  fill: currentColor;
+  stroke: #fff;
+  stroke-dasharray: none;
+}
+.radial .node:is(.passed, .failed) .case-number { fill: #fff; }
+#legend .legend-dot { background-color: var(--result-color); }
+#legend .result-failed { border-radius: 1.5px; }
+#legend .legend-dot:not(.result-passed, .result-failed) {
+  background: transparent;
+  border: 1px dashed #696969;
+}
+.radial-motion {
+  margin-inline-start: auto;
+  padding: 4px 0 4px 8px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  color: var(--muted, #626262);
+  cursor: pointer;
+}
+.radial-motion:hover { color: var(--ink, #111); text-decoration: underline; }
+.radial-motion:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Move the recorded geometry as one connected branch. Keep labels and verdicts fixed. */
+@media (prefers-reduced-motion: no-preference) {
+  .radial-sector {
+    transform-box: view-box;
+    transform-origin: center;
+    animation: explore-sway 9s ease-in-out var(--phase, 0s) infinite alternate;
+  }
+  .radial.motion-paused .radial-sector,
+  .radial-sector:has(.node:hover, .node:focus-visible) { animation-play-state: paused; }
+}
+@keyframes explore-sway {
+  from { transform: rotate(-1.45deg); }
+  to { transform: rotate(1.45deg); }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .radial-motion { display: none; }
+  .radial-sector { animation: none; }
+}
+
+.map-head:has(#map-key) { align-items: baseline; row-gap: 5px; }
+.map-head #map-key {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin: 0;
+  font-size: 11px;
+}
+#map-key .key-entry {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ink, #111);
+}
+#map-key .key-entry b {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: .95em;
+}
+@media (max-width: 500px) {
+  .map-head #map-key { column-gap: 9px; }
+  #map-key .key-intro { flex-basis: 100%; }
+}

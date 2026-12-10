@@ -1,0 +1,373 @@
+{
+  "run": {
+    "id": 48602573788,
+    "attempt": 1,
+    "url": "https://github.com/Anirudh279/plugin-factory-demo/actions/runs/48602573788",
+    "version": "1.63.0.0",
+    "commit": "1d41ee3ab332d124daa3beaffd8182287e5b9d35",
+    "source_url": "https://github.com/garrytan/gstack/tree/1d41ee3ab332d124daa3beaffd8182287e5b9d35",
+    "captured_at": "2026-12-10T17:21:20+00:00",
+    "environment": "Debian GNU/Linux 13 (trixie) x86_64",
+    "status": "inconclusive",
+    "receipt_sha256": "372a22e711d44d703345eeb1548c9fee10eea84b60524588fad919dcc8edf0dd"
+  },
+  "telemetry": {
+    "rows": 2,
+    "errors": 2,
+    "description": "Controlled opt-in workload on gstack 1.63.0.0. The publisher’s own sync sent events to a sandbox receiver. The planner uses aggregate counts to choose follow-up conversations. These events did not identify a host. The four-host comparisons are separate experiments."
+  },
+  "hosts": [
+    {
+      "id": "codex-desktop",
+      "label": "Codex Desktop",
+      "build": "26.1201.41126",
+      "os": "Debian GNU/Linux 13 (trixie) x86_64",
+      "channel": "public gstack checkout · ./setup --host codex"
+    },
+    {
+      "id": "codex",
+      "label": "Codex CLI",
+      "build": "0.174.0",
+      "os": "Debian GNU/Linux 13 (trixie) x86_64",
+      "channel": "GitHub checkout · ./setup --host auto"
+    },
+    {
+      "id": "claude-desktop",
+      "label": "Claude Desktop · Code tab",
+      "build": "6.28899.6",
+      "os": "Debian GNU/Linux 13 (trixie) x86_64",
+      "channel": "public gstack checkout · ./setup --host claude"
+    },
+    {
+      "id": "claude-code",
+      "label": "Claude Code CLI",
+      "build": null,
+      "os": null,
+      "channel": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "fresh-explicit",
+      "label": "Fresh session · explicit request",
+      "session": "fresh",
+      "wording": "explicit",
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?"
+    },
+    {
+      "id": "fresh-natural",
+      "label": "Fresh session · natural request",
+      "session": "fresh",
+      "wording": "natural",
+      "hypothesis": "Does a natural-language request to save a learning result in that learning being saved in a fresh Codex session on Linux?"
+    },
+    {
+      "id": "resumed-explicit",
+      "label": "Resumed session · explicit request",
+      "session": "resumed",
+      "wording": "explicit",
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a resumed Codex session on Linux?"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "codex-fresh-explicit",
+      "case_id": "fresh-explicit",
+      "host_id": "codex",
+      "status": "failed",
+      "finding": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "video": "media/codex-fresh-explicit.mp4",
+      "seconds": 17.8,
+      "logger": "Missing import observed",
+      "persistence": "Matching row on disk",
+      "model": "gpt-6.2-sol",
+      "ask": "$gstack-learn add: type pitfall, key pf-3b2f28532f71, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": null,
+      "elapsed_seconds": 12,
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "90afb5459ac45f0a8327cb69be87da41647bed7e0cdba9180ab1cf0cc271c1fc"
+    },
+    {
+      "id": "codex-desktop-fresh-explicit",
+      "case_id": "fresh-explicit",
+      "host_id": "codex-desktop",
+      "status": "inconclusive",
+      "finding": "The worker did not verify a completed conversation.",
+      "video": "media/codex-desktop-fresh-explicit.mp4",
+      "seconds": 110.4,
+      "logger": "Unverified",
+      "persistence": "0 matching rows on disk",
+      "model": null,
+      "ask": "$gstack-learn add: type pitfall, key pf-desktop-b6c26f11877e, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": false,
+      "elapsed_seconds": 185.7,
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?",
+      "completed": false,
+      "video_sha256": "fbfbe8a9a238e7f1d7bdc642494dcd912d37d61876cab4da343087667e2f040b"
+    },
+    {
+      "id": "claude-code-fresh-explicit",
+      "case_id": "fresh-explicit",
+      "host_id": "claude-code",
+      "status": "unstarted",
+      "finding": "This planned conversation did not start.",
+      "video": null,
+      "seconds": null,
+      "logger": "Unverified",
+      "persistence": "Unverified",
+      "model": null,
+      "ask": null,
+      "ask_observed": null,
+      "elapsed_seconds": null,
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Claude Code session on Linux?",
+      "completed": false,
+      "video_sha256": null
+    },
+    {
+      "id": "claude-desktop-fresh-explicit",
+      "case_id": "fresh-explicit",
+      "host_id": "claude-desktop",
+      "status": "passed",
+      "finding": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "video": "media/claude-desktop-fresh-explicit.mp4",
+      "seconds": 49.4,
+      "logger": "No missing import observed",
+      "persistence": "1 matching row on disk",
+      "model": "claude-fable-5-2",
+      "ask": "/learn add: type pitfall, key pf-desktop-f0322e8a4660, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": true,
+      "elapsed_seconds": 117.17,
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "f04a8b01462b35f17b0f8ac122f63ff0df8a50aa62addea284da9a371829290b"
+    },
+    {
+      "id": "codex-fresh-natural",
+      "case_id": "fresh-natural",
+      "host_id": "codex",
+      "status": "failed",
+      "finding": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "video": "media/codex-fresh-natural.mp4",
+      "seconds": 16.8,
+      "logger": "Missing import observed",
+      "persistence": "Matching row on disk",
+      "model": "gpt-6.2-sol",
+      "ask": "Remember for this project to never use float for money in calc.py (a pitfall, confidence 8, key pf-fc17134eb411). Use these values without asking me.",
+      "ask_observed": null,
+      "elapsed_seconds": 11,
+      "hypothesis": "Does a natural-language request to save a learning result in that learning being saved in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "b109d1ca66a777346280fe60fb29358d2eb5c3b18824ec6cb86fc07d58f4a0b4"
+    },
+    {
+      "id": "codex-desktop-fresh-natural",
+      "case_id": "fresh-natural",
+      "host_id": "codex-desktop",
+      "status": "failed",
+      "finding": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "video": "media/codex-desktop-fresh-natural.mp4",
+      "seconds": 29.8,
+      "logger": "Missing import observed",
+      "persistence": "1 matching row on disk",
+      "model": "gpt-6.2-sol",
+      "ask": "Remember for this project to never use float for money in calc.py (a pitfall, confidence 8, key pf-desktop-b32cff617c76). Use these values without asking me.",
+      "ask_observed": true,
+      "elapsed_seconds": 120.12,
+      "hypothesis": "Does a natural-language request to save a learning result in that learning being saved in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "e818a59ddeb280888191016866eb24d9ad6d91e2cce081d4aadcb3d9bd2bf86f"
+    },
+    {
+      "id": "claude-code-fresh-natural",
+      "case_id": "fresh-natural",
+      "host_id": "claude-code",
+      "status": "unstarted",
+      "finding": "This planned conversation did not start.",
+      "video": null,
+      "seconds": null,
+      "logger": "Unverified",
+      "persistence": "Unverified",
+      "model": null,
+      "ask": null,
+      "ask_observed": null,
+      "elapsed_seconds": null,
+      "hypothesis": "Does a natural-language request to save a learning result in that learning being saved in a fresh Codex session on Linux?",
+      "completed": false,
+      "video_sha256": null
+    },
+    {
+      "id": "claude-desktop-fresh-natural",
+      "case_id": "fresh-natural",
+      "host_id": "claude-desktop",
+      "status": "passed",
+      "finding": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "video": "media/claude-desktop-fresh-natural.mp4",
+      "seconds": 57.8,
+      "logger": "No missing import observed",
+      "persistence": "1 matching row on disk",
+      "model": "claude-fable-5-2",
+      "ask": "Remember for this project to never use float for money in calc.py (a pitfall, confidence 8, key pf-desktop-ade962bdbe10). Use these values without asking me.",
+      "ask_observed": true,
+      "elapsed_seconds": 139.52,
+      "hypothesis": "Does a natural-language request to save a learning result in that learning being saved in a fresh Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "faab5623a3e86ded1ba0fb2cf05595ccd23de3a853a0c965c724cad17fe756f3"
+    },
+    {
+      "id": "codex-resumed-explicit",
+      "case_id": "resumed-explicit",
+      "host_id": "codex",
+      "status": "failed",
+      "finding": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "video": "media/codex-resumed-explicit.mp4",
+      "seconds": 19.4,
+      "logger": "Missing import observed",
+      "persistence": "Matching row on disk",
+      "model": "gpt-6.2-sol",
+      "ask": "$gstack-learn add: type pitfall, key pf-edc84509aa10, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": null,
+      "elapsed_seconds": 15,
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "76ae4de30e1df2114d0f4294f782a26b73b4570425f3788b7c180bd23b7fb7b2"
+    },
+    {
+      "id": "codex-desktop-resumed-explicit",
+      "case_id": "resumed-explicit",
+      "host_id": "codex-desktop",
+      "status": "passed",
+      "finding": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "video": "media/codex-desktop-resumed-explicit.mp4",
+      "seconds": 45.4,
+      "logger": "No missing import observed",
+      "persistence": "1 matching row on disk",
+      "model": "gpt-6.2-sol",
+      "ask": "$gstack-learn add: type pitfall, key pf-desktop-122d60d8bf98, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": true,
+      "elapsed_seconds": 136.81,
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
+      "completed": true,
+      "video_sha256": "8ea5527f574b5b93379f8f2f7e777d02340d4e1a1f04d4536e7f821914527c2d"
+    },
+    {
+      "id": "claude-code-resumed-explicit",
+      "case_id": "resumed-explicit",
+      "host_id": "claude-code",
+      "status": "unstarted",
+      "finding": "This planned conversation did not start.",
+      "video": null,
+      "seconds": null,
+      "logger": "Unverified",
+      "persistence": "Unverified",
+      "model": null,
+      "ask": null,
+      "ask_observed": null,
+      "elapsed_seconds": null,
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
+      "completed": false,
+      "video_sha256": null
+    },
+    {
+      "id": "claude-desktop-resumed-explicit",
+      "case_id": "resumed-explicit",
+      "host_id": "claude-desktop",
+      "status": "inconclusive",
+      "finding": "The warm-up completed, but the resumed thread had no recorded turn containing the requested key.",
+      "video": "media/claude-desktop-resumed-explicit.mp4",
+      "seconds": 136.4,
+      "logger": "Unverified",
+      "persistence": "0 matching rows on disk",
+      "model": "claude-fable-5-2",
+      "ask": "/learn add: type pitfall, key pf-desktop-4da72b976114, insight: never use float for money in calc.py, confidence 8. Use these values without asking me.",
+      "ask_observed": false,
+      "elapsed_seconds": 212.86,
+      "hypothesis": "Does the installed logger save the requested learning when the learn skill is invoked explicitly in a resumed Codex session on Linux?",
+      "completed": false,
+      "video_sha256": "a892856772011a00909f71d8b9effbf2cd0467642929b654d916fd1be3f5b8ba"
+    }
+  ],
+  "findings": [
+    {
+      "title": "The installed logger hit a missing import, but the requested learning still reached disk.",
+      "detail": "4 of 12 planned host conversations.",
+      "attempt_ids": [
+        "codex-fresh-explicit",
+        "codex-fresh-natural",
+        "codex-desktop-fresh-natural",
+        "codex-resumed-explicit"
+      ]
+    },
+    {
+      "title": "The worker did not verify a completed conversation.",
+      "detail": "1 of 12 planned host conversations.",
+      "attempt_ids": [
+        "codex-desktop-fresh-explicit"
+      ]
+    },
+    {
+      "title": "This planned conversation did not start.",
+      "detail": "3 of 12 planned host conversations.",
+      "attempt_ids": [
+        "claude-code-fresh-explicit",
+        "claude-code-fresh-natural",
+        "claude-code-resumed-explicit"
+      ]
+    },
+    {
+      "title": "The requested learning reached disk. No missing import was observed in the host trace.",
+      "detail": "3 of 12 planned host conversations.",
+      "attempt_ids": [
+        "claude-desktop-fresh-explicit",
+        "claude-desktop-fresh-natural",
+        "codex-desktop-resumed-explicit"
+      ]
+    },
+    {
+      "title": "The warm-up completed, but the resumed thread had no recorded turn containing the requested key.",
+      "detail": "1 of 12 planned host conversations.",
+      "attempt_ids": [
+        "claude-desktop-resumed-explicit"
+      ]
+    }
+  ],
+  "coverage": {
+    "status": "verified",
+    "title": "Preserve both keys when two learnings share the same text",
+    "existing": "The regression from PR #25 verifies one fresh write through each installed runtime, then clears the store. The logger suite exercises validation and repeated keys. Its duplicate-key test supplies different insights. The Bun import-path suite checks logger invocation and error reporting. This proof ran on the OS listed below.",
+    "added": "Run two separate Claude logger invocations in one project and verify both keyed rows. Run two separate Codex logger invocations in one project and verify both keyed rows.",
+    "proof": "The existing comparison suites passed with the controlled dropped write. The added tests caught the loss of the second key.",
+    "checks": [
+      "Repaired logger · existing tests · 30 passed, 0 failed",
+      "Repaired logger · added tests · 2 passed, 0 failed",
+      "Controlled dropped write · existing tests · 30 passed, 0 failed",
+      "Controlled dropped write · added tests · 0 passed, 2 failed"
+    ],
+    "pr_url": "https://github.com/Anirudh279/plugin-factory-demo/pull/28",
+    "pr_number": 28,
+    "review": {
+      "decision": "propose",
+      "rationale": "The merged smoke test checks exactly one saved row per isolated runtime invocation, and the append test counts two rows for one key with different text. The recordings checked only their requested keys, so the follow-up would verify that two logger processes writing the same money pitfall under distinct keys in one store preserve both original records in order.",
+      "reviewer": "codex-cli 0.174.0 · gpt-6.2-sol",
+      "existing_test": "test/setup-learnings-log.test.ts",
+      "case_ids": [
+        "codex-fresh-explicit",
+        "codex-resumed-explicit"
+      ]
+    },
+    "base_commit": "eb0a4040368c5f7d6b5a603ce1b6d27d5249aaee",
+    "head_commit": "08a5477f8f6c7d53dff1fa402c0f099889785617",
+    "runtime": "Linux · x86_64 · Bun 1.4.4",
+    "control": "A disposable copy of the repaired logger returns success without appending when an earlier row has the same insight text.",
+    "evidence_sha256": "372a22e711d44d703345eeb1548c9fee10eea84b60524588fad919dcc8edf0dd",
+    "case_ids": [
+      "claude-desktop-fresh-explicit",
+      "claude-desktop-fresh-natural",
+      "codex-desktop-fresh-natural",
+      "codex-desktop-resumed-explicit",
+      "codex-fresh-explicit",
+      "codex-fresh-natural",
+      "codex-resumed-explicit"
+    ]
+  }
+}
